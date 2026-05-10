@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herramientas Dulces | Tu espacio práctico</title>
+    <link rel="stylesheet" href="style/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="wrapper">
+        <div class="hero">
+            <h1>herramientas</h1>
+            <p class="hero-text">funciones útiles con un toque delicado</p>
+            <div class="hero-decoration"></div>
+        </div>
+
+        <div class="tools-container">
+            <!-- Validar Email -->
+            <div class="tool-card">
+                <div class="card-icon">✧</div>
+                <h2>validar email</h2>
+                <input type="email" id="emailInput" placeholder="nombre@ejemplo.com">
+                <button onclick="validarEmail()">verificar</button>
+                <div class="respuesta" id="emailResultado"></div>
+            </div>
+
+            <!-- Calcular IMC -->
+            <div class="tool-card">
+                <div class="card-icon">✧</div>
+                <h2>calcular imc</h2>
+                <input type="number" id="peso" placeholder="peso (kg)">
+                <input type="number" id="altura" placeholder="altura (m)">
+                <button onclick="calcularIMC()">calcular</button>
+                <div class="respuesta" id="imcResultado"></div>
+            </div>
+
+            <!-- Convertir Quetzales a Dólares -->
+            <div class="tool-card">
+                <div class="card-icon">✧</div>
+                <h2>convertir moneda</h2>
+                <input type="number" id="qtValor" placeholder="cantidad">
+                <select id="tipoConversionQ">
+                    <option value="QaD">quetzales → dólares</option>
+                    <option value="DaQ">dólares → quetzales</option>
+                </select>
+                <button onclick="convertirMoneda()">convertir</button>
+                <div class="respuesta" id="monedaResultado"></div>
+            </div>
+
+            <!-- Contar Vocales -->
+            <div class="tool-card">
+                <div class="card-icon">✧</div>
+                <h2>contar vocales</h2>
+                <input type="text" id="textoVocales" placeholder="escribe algo bonito">
+                <button onclick="contarVocales()">contar</button>
+                <div class="respuesta" id="vocalesResultado"></div>
+            </div>
+
+            <!-- Número Primo -->
+            <div class="tool-card">
+                <div class="card-icon">✧</div>
+                <h2>número primo</h2>
+                <input type="number" id="numPrimo" placeholder="escribe un número">
+                <button onclick="esPrimo()">verificar</button>
+                <div class="respuesta" id="primoResultado"></div>
+            </div>
+
+            <!-- Factorial -->
+            <div class="tool-card">
+                <div class="card-icon">✧</div>
+                <h2>factorial</h2>
+                <input type="number" id="numFactorial" placeholder="número">
+                <button onclick="calcularFactorial()">calcular</button>
+                <div class="respuesta" id="factorialResultado"></div>
+            </div>
+
+            <!-- Temperatura -->
+            <div class="tool-card">
+                <div class="card-icon">✧</div>
+                <h2>temperatura</h2>
+                <input type="number" id="tempValor" placeholder="valor">
+                <select id="tipoTemp">
+                    <option value="CtoF">celsius → fahrenheit</option>
+                    <option value="FtoC">fahrenheit → celsius</option>
+                </select>
+                <button onclick="convertirTemperatura()">convertir</button>
+                <div class="respuesta" id="tempResultado"></div>
+            </div>
+
+            <!-- Carné Estudiantil -->
+            <div class="tool-card">
+                <div class="card-icon">✧</div>
+                <h2>carné estudiantil</h2>
+                <input type="text" id="carneInput" placeholder="2024-12345">
+                <button onclick="validarCarne()">validar</button>
+                <div class="respuesta" id="carneResultado"></div>
+            </div>
+
+            <!-- Descuento -->
+            <div class="tool-card">
+                <div class="card-icon">✧</div>
+                <h2>porcentaje de descuento</h2>
+                <input type="number" id="precioOriginal" placeholder="precio original">
+                <input type="number" id="precioFinal" placeholder="precio final">
+                <button onclick="calcularPorcentajeDescuento()">calcular</button>
+                <div class="respuesta" id="descuentoResultado"></div>
+            </div>
+
+            <!-- Invertir Texto -->
+            <div class="tool-card">
+                <div class="card-icon">✧</div>
+                <h2>invertir texto</h2>
+                <input type="text" id="textoInvertir" placeholder="escribe algo">
+                <button onclick="invertirCadena()">invertir</button>
+                <div class="respuesta" id="invertidoResultado"></div>
+            </div>
+
+            <!-- Contraseña Aleatoria -->
+            <div class="tool-card">
+                <div class="card-icon">✧</div>
+                <h2>contraseña segura</h2>
+                <input type="number" id="longitudPass" placeholder="longitud">
+                <button onclick="generarContrasena()">generar</button>
+                <div class="respuesta" id="passResultado"></div>
+            </div>
+
+            <!-- Validar Fecha -->
+            <div class="tool-card">
+                <div class="card-icon">✧</div>
+                <h2>validar fecha</h2>
+                <input type="text" id="fechaInput" placeholder="dd/mm/aaaa">
+                <button onclick="validarFecha()">validar</button>
+                <div class="respuesta" id="fechaResultado"></div>
+            </div>
+
+            <!-- Promedio -->
+            <div class="tool-card">
+                <div class="card-icon">✧</div>
+                <h2>promedio</h2>
+                <input type="text" id="arregloPromedio" placeholder="números separados por coma">
+                <button onclick="calcularPromedio()">calcular</button>
+                <div class="respuesta" id="promedioResultado"></div>
+            </div>
+
+            <!-- Mayor y Menor -->
+            <div class="tool-card">
+                <div class="card-icon">✧</div>
+                <h2>mayor y menor</h2>
+                <input type="text" id="arregloMinMax" placeholder="ejemplo: 8,3,12,5">
+                <button onclick="encontrarMayorMenor()">buscar</button>
+                <div class="respuesta" id="minMaxResultado"></div>
+            </div>
+
+            <!-- DPI -->
+            <div class="tool-card">
+                <div class="card-icon">✧</div>
+                <h2>formatear dpi</h2>
+                <input type="text" id="dpiInput" placeholder="13 dígitos">
+                <button onclick="formatearDPI()">formatear</button>
+                <div class="respuesta" id="dpiResultado"></div>
+            </div>
+        </div>
+
+
+
+    <script src="script/script.js"></script>
+</body>
+</html>
